@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>烘焙甜品线上商城</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部导航 -->
+  <div class="topbar">
+    <div class="brand">烘焙甜品商城<small>BAKERY &amp; DESSERT</small></div>
+    <div class="top-note">每日两个时段限时立减</div>
+    <a href="#cart" class="cart-link">🛒 我的购物车</a>
+  </div>
+
+  <!-- 头部横幅 -->
+  <div class="hero">
+    <div>
+      <div class="eyebrow">ONLINE SHOPPING</div>
+      <h1>今日出炉的甜与软</h1>
+      <div class="hero-text">08:00–10:00 早间立减 4 元，14:00–16:00 下午茶立减 3 元；<br />订单满 99 元再减 10 元。</div>
+      <a href="#goods" class="hero-link">立即选购</a>
+    </div>
+    <div class="hero-icon">🥐</div>
+  </div>
+
+  <!-- 时钟 + 购物车 -->
+  <div class="clock-order-grid">
+    <div class="panel">
+      <h2>🕒 当前时间</h2>
+      <div class="clock">
+        <i class="num n12">12</i>
+        <i class="num n1">1</i>
+        <i class="num n2">2</i>
+        <i class="num n3">3</i>
+        <i class="num n4">4</i>
+        <i class="num n5">5</i>
+        <i class="num n6">6</i>
+        <i class="num n7">7</i>
+        <i class="num n8">8</i>
+        <i class="num n9">9</i>
+        <i class="num n10">10</i>
+        <i class="num n11">11</i>
+
+        <div class="hand hour" id="hourHand"></div>
+        <div class="hand minute" id="minuteHand"></div>
+        <div class="hand second" id="secondHand"></div>
+        <div class="pin"></div>
+      </div>
+      <div class="digital" id="digitalTime">00:00:00</div>
+      <div class="date" id="dateText">2026-01-01 星期一</div>
+      <div class="time-rule" id="timeTip">优惠提示：正在读取本地时间…</div>
+    </div>
+
+    <div class="panel" id="cart">
+      <h2>🛒 购物车结算</h2>
+      <div class="cart-items" id="cartBox">
+        <p>购物车为空，请添加商品</p>
+      </div>
+      <div class="summary">
+        <div><p>商品总额</p><b id="sumGoods">¥0.00</b></div>
+        <div><p>配送费</p><b id="feeDeliver">¥0.00</b></div>
+        <div><p>金额满减优惠</p><b id="discountMoney">-¥0.00</b></div>
+        <div><p>⏰ 时段时间优惠</p><b id="discountTime">-¥0.00</b></div>
+        <div class="pay-total"><p>应付合计</p><b id="totalPay">¥0.00</b></div>
+      </div>
+      <div class="message" id="msgBox"></div>
+      <input type="button" class="checkout-btn" id="checkoutBtn" value="提交订单（模拟）" />
+    </div>
+  </div>
+
+  <!-- 商品展示 -->
+  <div class="goods-heading" id="goods">
+    <div>
+      <h2>🍰 今日烘焙甜品</h2>
+      <p>点击「加入购物车」增加数量，点击「移除」减少数量</p>
+    </div>
+  </div>
+
+  <div class="goods-grid">
+    <div class="goods-card">
+      <div class="goods-picture"><i>人气</i>🥐</div>
+      <h3>法式黄油可颂</h3>
+      <p class="goods-desc">层层起酥，黄油香气浓，现烤现发</p>
+      <div class="goods-price">¥28.00</div>
+      <input type="button" value="加入购物车" data-id="0" data-name="法式黄油可颂" data-price="28" />
+    </div>
+
+    <div class="goods-card">
+      <div class="goods-picture"><i>新品</i>🥯</div>
+      <h3>原味手作贝果</h3>
+      <p class="goods-desc">低糖耐嚼，早餐配咖啡很合适</p>
+      <div class="goods-price">¥22.00</div>
+      <input type="button" value="加入购物车" data-id="1" data-name="原味手作贝果" data-price="22" />
+    </div>
+
+    <div class="goods-card">
+      <div class="goods-picture"><i>推荐</i>🍰</div>
+      <h3>轻乳酪芝士蛋糕</h3>
+      <p class="goods-desc">6 寸冷藏蛋糕，口感绵密不腻</p>
+      <div class="goods-price">¥49.00</div>
+      <input type="button" value="加入购物车" data-id="2" data-name="轻乳酪芝士蛋糕" data-price="49" />
+    </div>
+  </div>
+
+  <!-- 规则说明 -->
+  <div class="rules">
+    <div class="rules-grid">
+      <div>
+        <b>📦 配送费规则</b>
+        <p>总额不足 59 元：免配送费；59 元至不足 99 元：加收 6 元；99 元及以上：免配送费</p>
+      </div>
+      <div>
+        <b>💰 金额优惠</b>
+        <p>商品总额满 99 元，立减 10 元</p>
+      </div>
+      <div>
+        <b>⏰ 个人时段优惠</b>
+        <p>08:00–10:00 减 4 元；14:00–16:00 减 3 元。同一订单只享受一档</p>
+      </div>
+    </div>
+    <p class="note">最终应付金额 = 商品总额 + 配送费 − 金额优惠 − 时间优惠。本页面为纯前端模拟，不涉及真实支付。</p>
+  </div>
+
+  <div class="footer">Web 第 4 次上机作业 · 个性化线上商城与购物车结算 · 学号末位 03</div>
+</div>
+
+<script>
+/* ================= 一、模拟时钟 ================= */
+var hourHand = document.getElementById('hourHand');
+var minuteHand = document.getElementById('minuteHand');
+var secondHand = document.getElementById('secondHand');
+var digitalTime = document.getElementById('digitalTime');
+var dateText = document.getElementById('dateText');
+var timeTip = document.getElementById('timeTip');
+
+var WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+/* 时间优惠：学号末位 3 —— 08:00-10:00 减 4 元，14:00-16:00 减 3 元 */
+var RULE_A_START = 8 * 60;        // 08:00
+var RULE_A_END = 10 * 60;         // 10:00
+var RULE_B_START = 14 * 60;       // 14:00
+var RULE_B_END = 16 * 60;         // 16:00
+var timeDiscount = 0;             // 当前时段优惠金额，供结算使用
+var lastSecond = -1;
+
+function pad(n) {
+  return n < 10 ? '0' + n : '' + n;
+}
+
+function updateClock() {
+  var now = new Date();
+  var h = now.getHours();
+  var m = now.getMinutes();
+  var s = now.getSeconds();
+
+  /* 指针角度：秒针 6°/秒，分针 6°/分，时针 30°/时 */
+  secondHand.style.transform = 'translateX(-50%) rotate(' + (s * 6) + 'deg)';
+  minuteHand.style.transform = 'translateX(-50%) rotate(' + (m * 6 + s * 0.1) + 'deg)';
+  hourHand.style.transform = 'translateX(-50%) rotate(' + ((h % 12) * 30 + m * 0.5) + 'deg)';
+
+  digitalTime.innerText = pad(h) + ':' + pad(m) + ':' + pad(s);
+  dateText.innerText = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' +
+    pad(now.getDate()) + ' ' + WEEK[now.getDay()];
+
+  /* 判断是否处在个人优惠时段（含端点分钟） */
+  var totalMinutes = h * 60 + m;
+  var tip = '';
+  if (totalMinutes >= RULE_A_START && totalMinutes <= RULE_A_END) {
+    timeDiscount = 4;
+    tip = '✅ 早间优惠时段 08:00–10:00，时间优惠 -4 元';
+  } else if (totalMinutes >= RULE_B_START && totalMinutes <= RULE_B_END) {
+    timeDiscount = 3;
+    tip = '✅ 下午茶优惠时段 14:00–16:00，时间优惠 -3 元';
+  } else {
+    timeDiscount = 0;
+    if (totalMinutes < RULE_A_START) {
+      tip = '⏳ 距早间优惠（08:00–10:00）还有 ' + (RULE_A_START - totalMinutes) + ' 分钟';
+    } else if (totalMinutes < RULE_B_START) {
+      tip = '⏳ 距下午茶优惠（14:00–16:00）还有 ' + (RULE_B_START - totalMinutes) + ' 分钟';
+    } else {
+      tip = '⏳ 今日优惠时段已结束，明日 08:00 再来';
+    }
+  }
+  timeTip.innerText = tip;
+
+  /* 秒变化时刷新一次结算，保证跨时段金额实时更新 */
+  if (s !== lastSecond) {
+    lastSecond = s;
+    renderCart();
+  }
+}
+
+/* ================= 二、购物车与金额计算 ================= */
+var cartList = [];   // [{id, name, price, count}]
+
+var cartBox = document.getElementById('cartBox');
+var sumGoodsDom = document.getElementById('sumGoods');
+var feeDeliverDom = document.getElementById('feeDeliver');
+var discountMoneyDom = document.getElementById('discountMoney');
+var discountTimeDom = document.getElementById('discountTime');
+var totalPayDom = document.getElementById('totalPay');
+var msgBox = document.getElementById('msgBox');
+
+function renderCart() {
+  /* 1. 渲染购物车列表 */
+  if (cartList.length === 0) {
+    cartBox.innerHTML = '<p>购物车为空，请添加商品</p>';
+  } else {
+    var html = '';
+    for (var i = 0; i < cartList.length; i++) {
+      var item = cartList[i];
+      var subtotal = item.price * item.count;
+      html += '<div class="cart-row">' +
+        '<p>' + item.name + '</p>' +
+        '<p>×' + item.count + '</p>' +
+        '<div><b>¥' + subtotal.toFixed(2) + '</b> ' +
+        '<input type="button" value="移除" data-idx="' + i + '" /></div>' +
+        '</div>';
+    }
+    cartBox.innerHTML = html;
+    bindRemove();
+  }
+
+  /* 2. 商品总额 */
+  var sumGoods = 0;
+  for (var k = 0; k < cartList.length; k++) {
+    sumGoods += cartList[k].price * cartList[k].count;
+  }
+
+  /* 3. 配送费与金额优惠：<59 免配送费；59~99 收 6 元；>=99 减 10 元且免配送费 */
+  var feeDeliver = 0;
+  var discountMoney = 0;
+  if (sumGoods >= 99) {
+    feeDeliver = 0;
+    discountMoney = 10;
+  } else if (sumGoods >= 59) {
+    feeDeliver = 6;
+    discountMoney = 0;
+  } else {
+    feeDeliver = 0;
+    discountMoney = 0;
+  }
+
+  /* 4. 时间优惠（由时钟函数计算得出） */
+  var discountTime = timeDiscount;
+
+  /* 5. 最终应付 = 总额 + 配送费 - 金额优惠 - 时间优惠 */
+  var totalPay = sumGoods + feeDeliver - discountMoney - discountTime;
+  if (totalPay < 0) totalPay = 0;
+
+  sumGoodsDom.innerText = '¥' + sumGoods.toFixed(2);
+  feeDeliverDom.innerText = '¥' + feeDeliver.toFixed(2);
+  discountMoneyDom.innerText = '-¥' + discountMoney.toFixed(2);
+  discountTimeDom.innerText = '-¥' + discountTime.toFixed(2);
+  totalPayDom.innerText = '¥' + totalPay.toFixed(2);
+
+  if (cartList.length === 0) {
+    msgBox.innerText = '';
+  } else if (timeDiscount > 0) {
+    msgBox.innerText = '已享时段优惠，价格实时更新';
+  } else {
+    msgBox.innerText = '已按当前时段结算，价格实时更新';
+  }
+}
+
+/* 绑定“移除”按钮 */
+function bindRemove() {
+  var btns = cartBox.querySelectorAll('input[data-idx]');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].onclick = function () {
+      var idx = Number(this.getAttribute('data-idx'));
+      cartList[idx].count = cartList[idx].count - 1;
+      if (cartList[idx].count <= 0) {
+        cartList.splice(idx, 1);
+      }
+      renderCart();
+    };
+  }
+}
+
+/* 绑定“加入购物车”按钮 */
+var addBtns = document.querySelectorAll('.goods-card input[data-id]');
+for (var i = 0; i < addBtns.length; i++) {
+  addBtns[i].onclick = function () {
+    var pid = Number(this.getAttribute('data-id'));
+    var pname = this.getAttribute('data-name');
+    var pprice = Number(this.getAttribute('data-price'));
+
+    var found = -1;
+    for (var j = 0; j < cartList.length; j++) {
+      if (cartList[j].id === pid) {
+        found = j;
+        break;
+      }
+    }
+    if (found === -1) {
+      cartList.push({ id: pid, name: pname, price: pprice, count: 1 });
+    } else {
+      cartList[found].count = cartList[found].count + 1;
+    }
+    renderCart();
+  };
+}
+
+/* 模拟提交订单 */
+document.getElementById('checkoutBtn').onclick = function () {
+  if (cartList.length === 0) {
+    msgBox.innerText = '购物车还是空的，先挑几样甜品吧';
+    return;
+  }
+  msgBox.innerText = '订单已提交（模拟）合计 ' + totalPayDom.innerText + '，本页面不发起真实支付';
+};
+
+/* ================= 三、启动 ================= */
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
